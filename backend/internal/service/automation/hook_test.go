@@ -45,7 +45,7 @@ func TestCallChecksSignatureFiltersDedupesAndCaps(t *testing.T) {
 
 	auto, err := svc.Create(ctx, CreateInput{
 		ProjectID: "p1", DisplayName: "Issue triage", Prompt: "Triage {{body.issue.title}}", Kind: domain.KindWorker,
-		Trigger: domain.AutomationTriggerCall, HookSecret: "s3cret", HookSignatureHeader: "X-Hub-Signature-256",
+		Trigger: domain.AutomationTriggerCall, HookSecret: "s3cret ", HookSignatureHeader: "X-Hub-Signature-256",
 		HookFilters: []string{"body.action=opened"}, HookDedupeKey: "{{headers.X-Delivery}}",
 	})
 	if err != nil {
@@ -60,7 +60,7 @@ func TestCallChecksSignatureFiltersDedupesAndCaps(t *testing.T) {
 
 	call := func(key, delivery, body string, signed bool) (CallResult, error) {
 		h := http.Header{"X-Delivery": {delivery}}
-		mac := hmac.New(sha256.New, []byte("s3cret"))
+		mac := hmac.New(sha256.New, []byte("s3cret "))
 		mac.Write([]byte(body))
 		sig := "sha256=" + hex.EncodeToString(mac.Sum(nil))
 		if !signed {
